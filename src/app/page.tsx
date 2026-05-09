@@ -2,18 +2,18 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Navbar } from "@/components/portfolio/navbar";
-import { Footer } from "@/components/portfolio/footer";
-import { HomePage } from "@/components/sections/home-page";
-import { AboutPage } from "@/components/sections/about-page";
-import { ServicesPage } from "@/components/sections/services-page";
-import { PortfolioPage } from "@/components/sections/portfolio-page";
-import { ProductsPage } from "@/components/sections/products-page";
-import { BlogPage } from "@/components/sections/blog-page";
-import { TestimonialsPage } from "@/components/sections/testimonials-page";
-import { ContactPage } from "@/components/sections/contact-page";
-import { FAQPage } from "@/components/sections/faq-page";
-import { NotFoundPage } from "@/components/sections/not-found-page";
+import Navbar from "@/components/portfolio/navbar";
+import Footer from "@/components/portfolio/footer";
+import HomePage from "@/components/sections/home-page";
+import AboutPage from "@/components/sections/about-page";
+import ServicesPage from "@/components/sections/services-page";
+import PortfolioPage from "@/components/sections/portfolio-page";
+import ProductsPage from "@/components/sections/products-page";
+import BlogPage from "@/components/sections/blog-page";
+import TestimonialsPage from "@/components/sections/testimonials-page";
+import ContactPage from "@/components/sections/contact-page";
+import FaqPage from "@/components/sections/faq-page";
+import NotFoundPage from "@/components/sections/not-found-page";
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -84,7 +84,7 @@ export default function PortfolioApp() {
       case "contact":
         return <ContactPage onNavigate={handleNavigate} />;
       case "faq":
-        return <FAQPage onNavigate={handleNavigate} />;
+        return <FaqPage onNavigate={handleNavigate} />;
       default:
         return <NotFoundPage onNavigate={handleNavigate} />;
     }
