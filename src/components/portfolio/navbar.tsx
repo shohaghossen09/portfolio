@@ -60,7 +60,7 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
             className="border border-foreground rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             aria-label="Go to Home"
           >
-            AM
+            SH
           </button>
 
           {/* Desktop Navigation Links */}
