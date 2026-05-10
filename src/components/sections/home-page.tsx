@@ -25,6 +25,10 @@ import {
   ExternalLink,
 } from "lucide-react";
 
+// Suppress unused import warnings for components that use these
+void useState;
+void useEffect;
+
 interface HomePageProps {
   onNavigate: (page: string) => void;
 }
@@ -140,148 +144,170 @@ function SectionHeading({
 }
 
 // ============================================================
-// 1. HERO SECTION
+// 1. HERO SECTION — 3-Column Banner (pic1.jpg inspired)
 // ============================================================
 function HeroSection({ onNavigate }: HomePageProps) {
-  const { displayText, isComplete } = useTypewriter(heroData.tagline, 40);
-  const [showTagline, setShowTagline] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setShowTagline(true), 600);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden">
-      {/* Decorative vertical line */}
-      <div className="absolute top-0 left-[15%] hidden h-full w-px bg-gradient-to-b from-transparent via-foreground/10 to-transparent lg:block" />
-
-      {/* Decorative geometric accent */}
-      <div className="absolute top-[20%] right-[10%] hidden h-64 w-64 rounded-full border border-foreground/5 lg:block" />
-      <div className="absolute top-[30%] right-[12%] hidden h-40 w-40 rounded-full border border-foreground/5 lg:block" />
-
-      {/* Small floating dot accent */}
-      <div className="absolute top-[40%] left-[10%] hidden h-2 w-2 rounded-full bg-earth/40 lg:block animate-float" />
-
-      <div className="container relative mx-auto px-6 py-24 lg:px-12">
-        <div className="max-w-4xl">
-          {/* Greeting */}
+      {/* 3-Column Grid Layout */}
+      <div className="relative z-10 grid w-full min-h-screen grid-cols-1 lg:grid-cols-[1fr_1.2fr_1fr]">
+        {/* LEFT COLUMN — Headline + CTA + Social */}
+        <div className="flex flex-col justify-center px-6 py-16 lg:px-10 xl:px-16">
+          {/* Logo / Brand */}
           <div
-            className="animate-fade-up"
+            className="animate-fade-up mb-12"
             style={{ animationDelay: "0.1s", animationFillMode: "both" }}
           >
-            <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground md:text-base">
-              {heroData.greeting}
-            </p>
+            <span className="text-2xl font-black tracking-tight text-foreground lg:text-3xl">
+              {siteConfig.shortName}
+            </span>
           </div>
 
-          {/* Name */}
+          {/* Headline */}
           <div
             className="animate-fade-up"
             style={{ animationDelay: "0.3s", animationFillMode: "both" }}
           >
-            <h1 className="mb-6 text-5xl font-bold tracking-tight text-editorial text-foreground md:text-7xl lg:text-8xl">
-              {heroData.name}
+            <h1 className="mb-2 text-4xl font-black leading-[1.1] tracking-tight text-foreground text-editorial md:text-5xl lg:text-[3.5rem] xl:text-6xl">
+              {heroData.headline}
+            </h1>
+            <h1 className="mb-8 text-4xl font-black leading-[1.1] tracking-tight text-foreground text-editorial md:text-5xl lg:text-[3.5rem] xl:text-6xl">
+              {heroData.headlineHighlight}
             </h1>
           </div>
 
-          {/* Tagline with typewriter effect */}
+          {/* CTA Button — Ghost style */}
           <div
-            className="animate-fade-up"
+            className="animate-fade-up mb-10"
             style={{ animationDelay: "0.5s", animationFillMode: "both" }}
           >
-            <p className="mb-6 text-lg font-medium text-muted-foreground md:text-xl lg:text-2xl">
-              {showTagline && (
-                <>
-                  {displayText}
-                  <span
-                    className={`ml-0.5 inline-block h-[1.1em] w-[3px] align-text-bottom bg-earth ${isComplete ? "animate-pulse" : ""}`}
-                  />
-                </>
-              )}
-            </p>
+            <button
+              onClick={() => onNavigate(heroData.ctaHref)}
+              className="group inline-flex items-center gap-2 rounded-md border-2 border-foreground px-8 py-3 text-sm font-medium text-foreground transition-all hover:bg-foreground hover:text-background"
+            >
+              {heroData.ctaLabel}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </button>
           </div>
 
-          {/* Description */}
+          {/* Social Links with overlapping circles */}
           <div
             className="animate-fade-up"
             style={{ animationDelay: "0.7s", animationFillMode: "both" }}
           >
-            <p className="mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              {heroData.description}
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
+              {heroData.followMeLabel}
+            </p>
+            <div className="flex items-center">
+              {[
+                { icon: Github, href: siteConfig.social.github, label: "GitHub" },
+                { icon: Linkedin, href: siteConfig.social.linkedin, label: "LinkedIn" },
+                { icon: Twitter, href: siteConfig.social.twitter, label: "Twitter" },
+              ].map((social, i) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-muted-foreground/30 bg-background text-muted-foreground transition-all hover:border-foreground hover:text-foreground ${i > 0 ? "-ml-3" : ""}`}
+                  aria-label={social.label}
+                  style={{ zIndex: 3 - i }}
+                >
+                  <social.icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* CENTER COLUMN — Cutout Person Image */}
+        <div className="relative flex items-center justify-center order-first lg:order-none py-8 lg:py-0">
+          <div
+            className="animate-fade-up relative w-[280px] md:w-[340px] lg:w-full max-w-[480px] xl:max-w-[520px]"
+            style={{ animationDelay: "0.2s", animationFillMode: "both" }}
+          >
+            {/* The cutout photo with transparent background */}
+            <img
+              src={siteConfig.photo}
+              alt={siteConfig.name}
+              className="relative z-10 w-full h-auto object-contain drop-shadow-2xl"
+              style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.08))" }}
+            />
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN — Description + Email + Quote */}
+        <div className="flex flex-col justify-end px-6 py-16 lg:px-10 xl:px-16 lg:justify-center">
+          {/* Description */}
+          <div
+            className="animate-fade-up mb-10 lg:mt-20"
+            style={{ animationDelay: "0.4s", animationFillMode: "both" }}
+          >
+            <p className="mb-8 text-sm leading-relaxed text-muted-foreground md:text-base lg:text-right lg:text-[15px]">
+              {heroData.descriptionRight}
+            </p>
+
+            {/* Email */}
+            <div className="mb-8 lg:text-right">
+              <a
+                href={`mailto:${heroData.email}`}
+                className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-earth"
+              >
+                <svg className="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                {heroData.email}
+              </a>
+            </div>
+
+            {/* Divider */}
+            <div className="mb-8 h-px w-full bg-foreground/10 lg:ml-auto lg:w-2/3" />
+          </div>
+
+          {/* Quote */}
+          <div
+            className="animate-fade-up"
+            style={{ animationDelay: "0.6s", animationFillMode: "both" }}
+          >
+            <p className="text-sm italic text-muted-foreground lg:text-right lg:text-[15px]">
+              &ldquo;{heroData.quote}&rdquo;
             </p>
           </div>
 
-          {/* CTA Buttons */}
+          {/* Small overlapping client/profile circles — decorative */}
           <div
-            className="animate-fade-up mb-12 flex flex-wrap items-center gap-4"
-            style={{ animationDelay: "0.9s", animationFillMode: "both" }}
+            className="animate-fade-up mt-10 hidden lg:flex lg:justify-end"
+            style={{ animationDelay: "0.8s", animationFillMode: "both" }}
           >
-            <button
-              onClick={() => onNavigate(heroData.cta[0].href)}
-              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-3 text-sm font-medium text-background transition-all hover:gap-3 hover:bg-foreground/90"
-            >
-              {heroData.cta[0].label}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
-            <button
-              onClick={() => onNavigate(heroData.cta[1].href)}
-              className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-transparent px-8 py-3 text-sm font-medium text-foreground transition-all hover:border-foreground/40 hover:bg-foreground/5"
-            >
-              {heroData.cta[1].label}
-            </button>
-          </div>
-
-          {/* Social Links */}
-          <div
-            className="animate-fade-up flex items-center gap-3"
-            style={{ animationDelay: "1.1s", animationFillMode: "both" }}
-          >
-            <a
-              href={siteConfig.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground"
-              aria-label="GitHub"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
-            <a
-              href={siteConfig.social.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground"
-              aria-label="Twitter"
-            >
-              <Twitter className="h-4 w-4" />
-            </a>
+            <div className="flex items-center">
+              {[
+                "bg-foreground/15",
+                "bg-earth/30",
+                "bg-warm/25",
+              ].map((bg, i) => (
+                <div
+                  key={i}
+                  className={`h-9 w-9 rounded-full ${bg} ${i > 0 ? "-ml-3" : ""}`}
+                  style={{ zIndex: 3 - i }}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+      <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2">
         <button
           onClick={() => {
             const el = document.getElementById("marquee-section");
             el?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+          className="flex flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
           aria-label="Scroll down"
         >
-          <span className="text-[10px] font-medium uppercase tracking-[0.25em]">
+          <span className="text-[9px] font-medium uppercase tracking-[0.25em]">
             Scroll
           </span>
-          <ArrowDown className="h-4 w-4 animate-bounce" />
+          <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
         </button>
       </div>
     </section>

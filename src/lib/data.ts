@@ -4,11 +4,14 @@
 
 export const siteConfig = {
   name: "Alexandre Moreau",
+  shortName: "AM",
   title: "Creative Developer & Designer",
   description: "Crafting digital experiences at the intersection of design and technology. Based in Zurich, Switzerland.",
   email: "hello@alexandremoreau.com",
   phone: "+41 44 123 4567",
   location: "Zurich, Switzerland",
+  photo: "/my-photo.png",
+  photoOriginal: "/my-photo-original.jpg",
   social: {
     github: "https://github.com",
     linkedin: "https://linkedin.com",
@@ -31,15 +34,15 @@ export const navLinks = [
 
 // Hero data
 export const heroData = {
-  greeting: "Hello, I'm",
-  name: "Alexandre Moreau",
-  tagline: "Creative Developer & UI/UX Designer",
-  description:
-    "I design and build premium digital experiences that blend aesthetic beauty with functional precision. Specializing in creating high-end web applications, brand identities, and interactive interfaces for forward-thinking companies and ambitious startups worldwide.",
-  cta: [
-    { label: "View My Work", href: "portfolio", primary: true },
-    { label: "Get in Touch", href: "contact", primary: false },
-  ],
+  headline: "Website & Graphic",
+  headlineHighlight: "Designer",
+  descriptionRight:
+    "I am a creative developer and product designer. I provide website design and product design services that are fresh and minimalist, crafting premium digital experiences for forward-thinking brands.",
+  email: "hello@alexandremoreau.com",
+  quote: "I will help you make a design with creativity",
+  ctaLabel: "Book A Call",
+  ctaHref: "contact",
+  followMeLabel: "Follow Me On",
 };
 
 // Stats

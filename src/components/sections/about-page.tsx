@@ -120,12 +120,10 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="md:col-span-2">
               <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden bg-stone-100">
                 <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&crop=face"
+                  src={siteConfig.photo}
                   alt={`${siteConfig.name} portrait`}
-                  className="h-full w-full object-cover grayscale-[20%] transition-all duration-700 hover:grayscale-0"
+                  className="h-full w-full object-contain"
                 />
-                {/* subtle frame accent */}
-                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-stone-200/60" />
               </div>
             </div>
 
