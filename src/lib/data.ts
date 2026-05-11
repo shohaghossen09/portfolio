@@ -3,15 +3,15 @@
 // ============================================
 
 export const siteConfig = {
-  name: "Alexandre Moreau",
-  shortName: "AM",
+  name: "Shohagh Hossen",
+  shortName: "SH",
   title: "Creative Developer & Designer",
   description: "Crafting digital experiences at the intersection of design and technology. Based in Zurich, Switzerland.",
-  email: "hello@alexandremoreau.com",
-  phone: "+41 44 123 4567",
-  location: "Zurich, Switzerland",
+  email: "shohaghossen79886@gmail.com",
+  phone: "+8801646679886",
+  location: "Dhaka, Bangladesh",
   photo: "/my-photo.png",
-  photoOriginal: "/my-photo-original.jpg",
+  photoOriginal: "/my-photo.png",
   social: {
     github: "https://github.com",
     linkedin: "https://linkedin.com",
@@ -38,7 +38,7 @@ export const heroData = {
   headlineHighlight: "Designer",
   descriptionRight:
     "I am a creative developer and product designer. I provide website design and product design services that are fresh and minimalist, crafting premium digital experiences for forward-thinking brands.",
-  email: "hello@alexandremoreau.com",
+  email: "shohaghossen79886@gmail.com",
   quote: "I will help you make a design with creativity",
   ctaLabel: "Book A Call",
   ctaHref: "contact",
